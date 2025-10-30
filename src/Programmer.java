@@ -1,78 +1,67 @@
-import java.util.Scanner;
 
-public class Programmer extends Employee implements Calcular{
+public class Programmer extends Empleado implements General {
 
-
-    private int salarioQuincenal=2500000;
-    private int horasextra=500000;
-    private int salarioTotal=0;
-
-    Scanner teclado = new Scanner(System.in);
+    private int horasLaboradas;
+    private int tarifaxHora;
+    private int bonoExtra;
 
     public Programmer() {
     }
 
-    public Programmer(String nombre, int edad, int salary, int salarioQuincenal, int horasextra, int salarioTotal, Scanner teclado) {
-        super(nombre, edad, salary);
-        this.salarioQuincenal = salarioQuincenal;
-        this.horasextra = horasextra;
-        this.salarioTotal = salarioTotal;
-        this.teclado = teclado;
+    public Programmer(String nombre, int edad, int salario, int horasLaboradas, int tarifaxHora, int bonoExtra) {
+        super(nombre, edad, salario);
+        this.horasLaboradas = horasLaboradas;
+        this.tarifaxHora = tarifaxHora;
+        this.bonoExtra = bonoExtra;
     }
 
-    public int getSalarioQuincenal() {
-        return salarioQuincenal;
+    public int getHorasLaboradas() {
+        return horasLaboradas;
     }
 
-    public void setSalarioQuincenal(int salarioQuincenal) {
-        this.salarioQuincenal = salarioQuincenal;
+    public void setHorasLaboradas(int horasLaboradas) {
+        this.horasLaboradas = horasLaboradas;
     }
 
-    public int getHorasextra() {
-        return horasextra;
+    public int getTarifaxHora() {
+        return tarifaxHora;
     }
 
-    public void setHorasextra(int horasextra) {
-        this.horasextra = horasextra;
+    public void setTarifaxHora(int tarifaxHora) {
+        this.tarifaxHora = tarifaxHora;
     }
 
-    public int getSalarioTotal() {
-        return salarioTotal;
+    public int getBonoExtra() {
+        return bonoExtra;
     }
 
-    public void setSalarioTotal(int salarioTotal) {
-        this.salarioTotal = salarioTotal;
+    public void setBonoExtra(int bonoExtra) {
+        this.bonoExtra = bonoExtra;
     }
+
 
     @Override
     public String toString() {
-        return "Programmer{" +
-                "salarioQuincenal=" + salarioQuincenal +
-                ", horasextra=" + horasextra +
-                ", salarioTotal=" + salarioTotal +
-                ", teclado=" + teclado +
+        return super.toString()+ "Programmer{" +
+                "horasLaboradas=" + horasLaboradas +
+                ", tarifaxHora=" + tarifaxHora +
+                ", bonoExtra=" + bonoExtra +
+                ", nombre='" + nombre + '\'' +
                 '}';
     }
 
     @Override
-    public double calculateSalary() {
-        int extras= teclado.nextInt();
-        double salary = (salarioQuincenal+ (horasextra*extras));
+    public int calcularSalario() {
+        return  salario+ (horasLaboradas*tarifaxHora) + bonoExtra;
     }
 
     @Override
-    public String displayInfo() {
-        return super. toString()+"Programmer: nombre='\" + nombre + '\\'' +\n" + "                \", edad=\" + edad +\n" + "                \", Salary=\" + Salary +;
-
-    }
-
-    @Override
-    public double calcularSalario() {
-        return 0;
+    public int Vacaciones() {
+        return (int)  (salario*0.3);
     }
 
     @Override
     public String mostrarInfo() {
-        return "";
+        return "Programmer:"+ "Nombre:" + nombre + '\'' + ", Edad:" + getEdad() + '\''+ "Pago Vacaciones:"+ Vacaciones()+'\''+  "Salario de este mes: "+calcularSalario() ;
     }
 }

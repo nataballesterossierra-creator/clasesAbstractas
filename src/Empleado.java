@@ -1,16 +1,16 @@
-public abstract class Employee  {
+public abstract class Empleado  {
 
     public String nombre;
     private int edad;
-    private int Salary;
+    protected int salario;
 
-    public Employee() {
+    public Empleado() {
     }
 
-    public Employee(String nombre, int edad, int salary) {
+    public Empleado(String nombre, int edad, int salario) {
         this.nombre = nombre;
         this.edad = edad;
-        Salary = salary;
+        this.salario= salario;
     }
 
     public String getNombre() {
@@ -29,24 +29,24 @@ public abstract class Employee  {
         this.edad = edad;
     }
 
-    public int getSalary() {
-        return Salary;
+    public int getSalario() {
+        return salario;
     }
 
-    public void setSalary(int salary) {
-        Salary = salary;
+    public void setSalario(int salario) {
+        this.salario = salario;
     }
 
     @Override
     public String toString() {
-        return "Employee{" +
+        return "Empleado{" +
                 "nombre='" + nombre + '\'' +
                 ", edad=" + edad +
-                ", Salary=" + Salary +
+                ", salario=" + salario +
                 '}';
     }
 
-    public  abstract double Salario mensual ();
-    public abstract  double  displayInfo();
+    public abstract int calcularSalario();
+    public abstract int Vacaciones();
 
 }
